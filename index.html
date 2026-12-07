@@ -59,7 +59,7 @@
     .selects-strip:hover .ss-go{box-shadow:0 0 22px rgba(255,96,28,.6)}
     @media (max-width:560px){.ss-in{gap:12px}.ss-dd,.ss-long{display:none}.ss-t{font-size:19px}.ss-go{padding:12px 16px;font-size:18px}.ss-k{font-size:10px;letter-spacing:.12em}.selects-strip img{width:52px;height:52px}}
   </style>
-  <script>fetch("data/selects.json").then(r=>r.json()).then(d=>{const m=d.months[0];document.getElementById("ss-month").textContent=m.title;document.getElementById("ss-img").src=m.image;if(m.youtube){const k=document.querySelector(".ss-k"),pa=m.premiereAt&&new Date(m.premiereAt);k.textContent=(pa&&Date.now()<pa)?"New DJ set · premieres on YouTube "+pa.toLocaleString("en-US",{weekday:"short",hour:"numeric",timeZone:"America/New_York"})+" ET":"New DJ set on YouTube";}}).catch(()=>{});</script>
+  <script>fetch("data/selects.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{const m=d.months[0];document.getElementById("ss-month").textContent=m.title;document.getElementById("ss-img").src=m.image;if(m.youtube){const k=document.querySelector(".ss-k"),pa=m.premiereAt&&new Date(m.premiereAt);k.textContent=(pa&&Date.now()<pa)?"New DJ set · premieres on YouTube "+pa.toLocaleString("en-US",{weekday:"short",hour:"numeric",timeZone:"America/New_York"})+" ET":"New DJ set on YouTube";}}).catch(()=>{});</script>
   <section class="hero" aria-labelledby="hero-name">
     <div class="wrap hero-in">
       <div class="hero-copy">

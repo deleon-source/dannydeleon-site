@@ -36,7 +36,7 @@
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rows=m=>m.tracks.map((t,i)=>`<a class="track" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="n">${String(i+1).padStart(2,"0")}</span><img src="../${esc(t.cover)}" alt="" loading="lazy" width="56" height="56"><span><span class="ta">${esc(t.artist)}</span><br><span class="tt">${esc(t.title)}</span><br><span class="tl">${esc(t.label)}</span></span></a>`).join("");
-fetch("../data/selects.json").then(r=>r.json()).then(d=>{
+fetch("../data/selects.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   const [m,...old]=d.months;
   document.getElementById("eyebrow").textContent="Traxsource DJ chart · "+m.title;
   document.getElementById("sub").textContent=(m.genre||"Soulful & Afro House")+" · "+m.tracks.length+" tracks · in set order";

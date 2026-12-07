@@ -39,7 +39,7 @@
   <p class="foot">Soulful · Afro · Deep House</p>
 </main>
 <script>
-fetch("../data/selects.json").then(r=>r.json()).then(d=>{const m=d.months&&d.months[0];if(!m)return;
+fetch("../data/selects.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{const m=d.months&&d.months[0];if(!m)return;
   document.getElementById("selects-sub").textContent="My monthly DJ chart · "+m.title;
   document.getElementById("selects-img").src="../"+m.image;}).catch(()=>{});
 fetch("../data/site.json").then(r=>r.json()).then(s=>{
