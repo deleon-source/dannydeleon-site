@@ -1,6 +1,101 @@
 {
- "_howto": "Newest month first. Add a month object at the top each month; set youtube to the set's link once it is live (empty = 'coming soon'). Covers: assets/selects/<slug>/NN.jpg.",
+ "_howto": "Newest month first. Add a month object at the top each month; set youtube to the set's link once it is live (empty = 'coming soon'). Covers: assets/selects/<slug>/NN.jpg. Optional: genre (subtitle, default 'Soulful & Afro House'); premiereAt (ISO time) shows a premiere countdown label until then.",
  "months": [
+  {
+   "slug": "2026-12",
+   "title": "December 2026",
+   "genre": "Melodic & Vocal House",
+   "chart": "https://www.traxsource.com/title/2934027/Danny-Deleon-Selects-Melodic-Vocal-House-December-2026",
+   "youtube": "https://www.youtube.com/watch?v=ESYflTHhsaw",
+   "premiereAt": "2026-12-09T18:00:00-05:00",
+   "image": "assets/selects/2026-12/chart.jpg",
+   "tracks": [
+    {
+     "artist": "Jordi Cabrera",
+     "title": "Light One More Fire (Original Mix)",
+     "label": "Catele Recordings",
+     "url": "https://www.traxsource.com/track/15157281/light-one-more-fire-original-mix",
+     "cover": "assets/selects/2026-12/01.jpg"
+    },
+    {
+     "artist": "Alex Wann, David Mackay, briqs",
+     "title": "Running Out",
+     "label": "Places & Spaces",
+     "url": "https://www.traxsource.com/track/15158660/running-out",
+     "cover": "assets/selects/2026-12/02.jpg"
+    },
+    {
+     "artist": "Ceevox",
+     "title": "Devotion (Original)",
+     "label": "DanDeLion Musica",
+     "url": "https://www.traxsource.com/track/15212370/devotion-original",
+     "cover": "assets/selects/2026-12/03.jpg"
+    },
+    {
+     "artist": "Byron Stingily, Darryl James",
+     "title": "So Grateful (Timmy Regisford Remix)",
+     "label": "201 Records",
+     "url": "https://www.traxsource.com/track/15122518/so-grateful-timmy-regisford-remix",
+     "cover": "assets/selects/2026-12/04.jpg"
+    },
+    {
+     "artist": "Richie Dio",
+     "title": "Right Now (Original Mix)",
+     "label": "Electric Friends Music",
+     "url": "https://www.traxsource.com/track/15172701/right-now-original-mix",
+     "cover": "assets/selects/2026-12/05.jpg"
+    },
+    {
+     "artist": "Gorje Hewek",
+     "title": "Thoughts (Extended)",
+     "label": "Shanti Mansion",
+     "url": "https://www.traxsource.com/track/15186748/thoughts-extended",
+     "cover": "assets/selects/2026-12/06.jpg"
+    },
+    {
+     "artist": "Sébastien Léger, Dulus",
+     "title": "A Million Cascades",
+     "label": "Lost Miracle",
+     "url": "https://www.traxsource.com/track/15150026/a-million-cascades",
+     "cover": "assets/selects/2026-12/07.jpg"
+    },
+    {
+     "artist": "Butch, Bel Amour",
+     "title": "Bel Amour (Extended Mix)",
+     "label": "Cr2 Records",
+     "url": "https://www.traxsource.com/track/15122259/bel-amour-extended-mix",
+     "cover": "assets/selects/2026-12/08.jpg"
+    },
+    {
+     "artist": "Zeus Cannizzo, Wladi Centeno",
+     "title": "The Future (Original Mix)",
+     "label": "Mavek Recordings",
+     "url": "https://www.traxsource.com/track/15165797/the-future-original-mix",
+     "cover": "assets/selects/2026-12/09.jpg"
+    },
+    {
+     "artist": "Mike Risk, Mike Dunn",
+     "title": "Let Me Take You There",
+     "label": "MWR.Music",
+     "url": "https://www.traxsource.com/track/15195476/let-me-take-you-there",
+     "cover": "assets/selects/2026-12/10.jpg"
+    },
+    {
+     "artist": "Better Late",
+     "title": "Piano Womper (Extended Mix)",
+     "label": "1980 Recordings",
+     "url": "https://www.traxsource.com/track/15205692/piano-womper-extended-mix",
+     "cover": "assets/selects/2026-12/11.jpg"
+    },
+    {
+     "artist": "Junior Jack, Mark Knight, James Hurr",
+     "title": "Feelings (Extended Mix)",
+     "label": "Toolroom",
+     "url": "https://www.traxsource.com/track/15129473/feelings-extended-mix",
+     "cover": "assets/selects/2026-12/12.jpg"
+    }
+   ]
+  },
   {
    "slug": "2026-11",
    "title": "November 2026",
