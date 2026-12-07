@@ -14,22 +14,37 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="../assets/club.css?v=1">
+<style>
+.months{display:grid;gap:12px}
+.mrow{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);text-decoration:none}
+.mrow:hover{border-color:var(--org)}
+.mrow img{width:76px;height:76px;border-radius:10px;object-fit:cover}
+.mrow b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.03em;line-height:1.05}
+.mrow .ms{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.mrow .go{font-family:Anton,Impact,sans-serif;font-size:18px;letter-spacing:.04em;background:var(--org);color:#0a0807;border-radius:999px;padding:10px 16px;white-space:nowrap}
+.mrow.soon .go{background:transparent;color:var(--org);border:1.5px solid var(--org)}
+.mrow.new{border-color:var(--org);box-shadow:0 0 24px rgba(255,96,28,.25)}
+details.mlist{margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+details.mlist summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+details.mlist summary::-webkit-details-marker{display:none}
+details.mlist summary h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:.02em}
+details.mlist summary span{color:var(--org);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.mlinks{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.mlinks a{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px}
+.mlinks a:hover{border-color:var(--org)}
+@media (max-width:520px){.mrow{grid-template-columns:60px 1fr;gap:12px}.mrow img{width:60px;height:60px}.mrow .go{grid-column:1/-1;text-align:center}.mrow b{font-size:22px}}
+</style>
 </head>
 <body>
 <main class="wrap">
   <nav class="top" aria-label="Site"><a href="../">← dannydeleon.com</a><a href="../links/">Links</a></nav>
-  <p class="eyebrow" id="eyebrow">Traxsource DJ chart</p>
+  <p class="eyebrow">Monthly DJ chart + full DJ set</p>
   <img class="logo" src="../assets/selects/logo.png" alt="Danny Deleon" width="840" height="102" style="margin-top:14px">
   <h1 class="h-anton selects">SELECTS</h1>
-  <p class="sub" id="sub">Soulful &amp; Afro House</p>
+  <p class="sub">Every month: the records I'm playing, mixed live</p>
 
-  <div class="stack" style="margin:26px 0 8px">
-    <a class="btn btn-org" id="chart-btn" href="#">Buy the chart on Traxsource</a>
-    <a class="btn btn-line off" id="yt-btn" href="#">Full DJ set · coming soon on YouTube</a>
-  </div>
-
-  <div class="lead" id="tracks" style="margin-top:22px"></div>
-  <div class="archive" id="archive"></div>
+  <div class="months" id="months" role="list" style="margin-top:28px"></div>
+  <div id="lists"></div>
 
   <p class="foot">Released on <a href="https://dandelionmusica.com/">Dandelion Musica</a> · <a href="../#book">Book Danny</a></p>
 </main>
@@ -37,15 +52,14 @@
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rows=m=>m.tracks.map((t,i)=>`<a class="track" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="n">${String(i+1).padStart(2,"0")}</span><img src="../${esc(t.cover)}" alt="" loading="lazy" width="56" height="56"><span><span class="ta">${esc(t.artist)}</span><br><span class="tt">${esc(t.title)}</span><br><span class="tl">${esc(t.label)}</span></span></a>`).join("");
 fetch("../data/selects.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
-  const [m,...old]=d.months;
-  document.getElementById("eyebrow").textContent="Traxsource DJ chart · "+m.title;
-  document.getElementById("sub").textContent=(m.genre||"Soulful & Afro House")+" · "+m.tracks.length+" tracks · in set order";
-  document.getElementById("chart-btn").href=m.chart;
-  const yt=document.getElementById("yt-btn");
-  if(m.youtube){yt.href=m.youtube;yt.classList.remove("off");const pa=m.premiereAt&&new Date(m.premiereAt);yt.textContent=(pa&&Date.now()<pa)?"Full DJ set premieres on YouTube · "+pa.toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})+" ET":"Watch the full DJ set on YouTube";}
-  document.getElementById("tracks").innerHTML=rows(m);
-  document.getElementById("archive").innerHTML=old.map(o=>`<h3>${esc(o.title)}</h3><p style="margin-bottom:8px"><a href="${esc(o.chart)}">Chart</a>${o.youtube?` · <a href="${esc(o.youtube)}">DJ set</a>`:""}</p>`+rows(o)).join("");
-}).catch(()=>{document.getElementById("tracks").textContent="Couldn't load the chart. Try again in a moment."});
+  const now=Date.now();
+  const watch=m=>{const pa=m.premiereAt&&new Date(m.premiereAt);if(!m.youtube)return {soon:true,txt:"Set coming soon"};
+    if(pa&&now<pa)return {soon:true,txt:"Premieres "+pa.toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",timeZone:"America/New_York"})+" ET"};
+    return {soon:false,txt:"\u25B6 Watch the set"};};
+  document.getElementById("months").innerHTML=d.months.map((m,i)=>{const w=watch(m);
+    return `<a role="listitem" class="mrow${i===0?" new":""}${w.soon?" soon":""}" href="${esc(m.youtube||("#m-"+m.slug))}"${m.youtube?' target="_blank" rel="noopener"':""}><img src="../${esc(m.image)}" alt="" width="76" height="76"><span><b>${esc(m.title)}</b><span class="ms">${esc(m.genre||"Soulful & Afro House")} \u00B7 ${m.tracks.length} tracks</span></span><span class="go">${w.txt}</span></a>`;}).join("");
+  document.getElementById("lists").innerHTML=d.months.map((m,i)=>`<details class="mlist" id="m-${esc(m.slug)}"${i===0?" open":""}><summary><h2>${esc(m.title)} \u00B7 Tracklist</h2><span>${m.tracks.length} tracks</span></summary><div class="mlinks">${m.youtube?`<a href="${esc(m.youtube)}" target="_blank" rel="noopener">Full DJ set on YouTube</a>`:""}<a href="${esc(m.chart)}" target="_blank" rel="noopener">Buy the chart on Traxsource</a></div><div class="lead">${rows(m)}</div></details>`).join("");
+}).catch(()=>{document.getElementById("months").textContent="Couldn't load the charts. Try again in a moment."});
 fetch("../data/site.json").then(r=>r.json()).then(s=>{
   if(location.hostname.replace(/^www\./,"")!==s.liveDomain||!s.pixelId)return;
   !function(f,b,e,v,n,t,x){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;x=b.getElementsByTagName(e)[0];x.parentNode.insertBefore(t,x)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
