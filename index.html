@@ -81,7 +81,12 @@
         </div>
       </div>
       <figure class="hero-photo">
-        <img src="photos/web/hero.webp" alt="Danny Deleon in a denim jacket against a teal graffiti wall" width="1169" height="1600" fetchpriority="high">
+        <picture>
+          <source media="(max-width:560px)" type="image/avif" srcset="photos/web/hero-720.avif">
+          <source media="(max-width:560px)" type="image/webp" srcset="photos/web/hero-720.webp">
+          <source type="image/avif" srcset="photos/web/hero-920.avif">
+          <img src="photos/web/hero.webp" alt="Danny Deleon in a denim jacket against a teal graffiti wall" width="1169" height="1600" fetchpriority="high">
+        </picture>
       </figure>
     </div>
   </section>
