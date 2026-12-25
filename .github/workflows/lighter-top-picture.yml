@@ -1,0 +1,23 @@
+name: One-time lighter top picture
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install pillow==13.0.0
+          python3 -c "
+          from PIL import Image
+          s = Image.open('photos/hero.jpg').convert('RGB')
+          for w, f, k in ((720, 'avif', dict(quality=50, speed=2)), (720, 'webp', dict(quality=72, method=6)), (920, 'avif', dict(quality=50, speed=2))):
+              s.resize((w, round(w * 1600 / 1169)), Image.LANCZOS).save(f'photos/web/hero-{w}.{f}', **k)
+          "
+          sha256sum photos/web/hero-*
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add photos/web/hero-720.avif photos/web/hero-720.webp photos/web/hero-920.avif
+          git commit -m "Add lighter copies of the home page top picture"
+          git push
